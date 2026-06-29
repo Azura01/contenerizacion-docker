@@ -1,0 +1,25 @@
+services:
+  mysql-db:
+    build: ./basedatos
+    image: tienda-mysql
+    container_name: mysql-db
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: tienda
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-prootpass"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  servidor-web:
+    build: ./servidorweb
+    image: tienda-web
+    container_name: servidor-web
+    ports:
+      - "3000:3000"
+    depends_on:
+      mysql-db:
+        condition: service_healthy

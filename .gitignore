@@ -1,0 +1,11 @@
+# Dependencias
+node_modules/
+
+# Videos de la entrega (subir a YouTube / enlace público, no al repo)
+*.mkv
+*.mp4
+*.mov
+
+# Sistema
+.DS_Store
+*.log
